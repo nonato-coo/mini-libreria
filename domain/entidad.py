@@ -18,9 +18,9 @@ class Entidad:
         return self._id
 
     @id.setter
-    def id(self, id_entidad: int | None) -> None:
+    def id(self, nuevo_id_entidad: int | None) -> None:
         """Setter que actualiza el ID de la entidad."""
-        self._id = id_entidad
+        self._id = nuevo_id_entidad
 
     def to_dict(self) -> dict:
         """Convierte la entidad en un diccionario."""
