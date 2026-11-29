@@ -9,9 +9,7 @@ class Entidad:
     """Clase madre de la que heredan las demas clases del sistema"""
 
     def __init__(self, id_entidad: int | None) -> None:
-        """Constructor que inicializa a la entidad
-        con un identificador opcional.
-        """
+        """Constructor que inicializa a la entidad con un identificador opcional."""
         self._id = id_entidad
 
     @property
