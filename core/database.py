@@ -5,7 +5,7 @@ import sqlite3
 DB_NOMBRE = "libreria.db"
 
 def obtener_conexion():
-    """Retorna la conexión a la base de datos"""
+    """Retorna la conexión a la base de datos."""
 
     conexion = sqlite3.connect(DB_NOMBRE)
     conexion.execute("PRAGMA foreign_keys = ON")
@@ -13,7 +13,7 @@ def obtener_conexion():
     return conexion
 
 def inicializar_base_de_datos():
-    """Crea las tablas de la base de datos si estas aún no existen"""
+    """Crea las tablas de la base de datos si estas aún no existen."""
 
     conexion = obtener_conexion()
     cursor = conexion.cursor()
