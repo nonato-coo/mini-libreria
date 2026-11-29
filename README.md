@@ -1,1 +1,1 @@
-Backend semi-hexagonal con Python, FastAPO, y SQLite
+Backend semi-hexagonal con Python, FastAPI, y SQLite
