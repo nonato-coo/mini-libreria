@@ -1,8 +1,12 @@
 """Define la clase 'Entidad', hereda a
 las clases 'Libro' y 'Prestamo'.
 
-Atributos: id(int)
-Metodos: id() -> int | id(id_entidad: int) -> None | to_dict() -> dict
+Atributos: 
+    id(int)
+Metodos: 
+    id() -> int | None
+    id(id_entidad: int) -> None
+    to_dict() -> dict
 """
 
 class Entidad:
@@ -13,7 +17,7 @@ class Entidad:
         self._id = id_entidad
 
     @property
-    def id(self) -> int:
+    def id(self) -> int | None:
         """Propiedad que retorna el ID de la entidad."""
         return self._id
 
@@ -24,4 +28,4 @@ class Entidad:
 
     def to_dict(self) -> dict:
         """Convierte la entidad en un diccionario."""
-    raise NotImplementedError("Cada clase hija debe de implementar to_dict()")
+        raise NotImplementedError("Cada clase hija debe de implementar to_dict()")

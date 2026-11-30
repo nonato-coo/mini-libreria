@@ -19,7 +19,7 @@ class Prestamo(Entidad):
 
     def to_dict(self):
         return {
-            "id": "self._id",
-            "nombre_persona": "self.nombre_persona",
-            "fecha_prestamo": "self.fecha_prestamo"
+            "id": self._id,
+            "nombre_persona": self.nombre_persona,
+            "fecha_prestamo": self.fecha_prestamo
         }

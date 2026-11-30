@@ -15,12 +15,12 @@ class Libro(Entidad):
         super().__init__(id_libro)
         self.titulo = titulo
         self.autor = autor
-        self.disponible = disponible
+        self._disponible = disponible
 
     @property
     def disponible(self) -> int:
         """Propiedad que retorna la disponibilidad del libro."""
-        return self.disponible
+        return self._disponible
 
     def cambiar_disponible(self, nueva_disponibilidad: int) -> int:
         """Verifica si el nuevo estado es valido, y lo cambia"""
@@ -31,8 +31,8 @@ class Libro(Entidad):
 
     def to_dict(self) -> dict:
         return {
-            "id": "self._id",
-            "titulo": "self.titulo",
-            "autor": "self.autor",
-            "disponible": "self.disponible"
+            "id": self._id,
+            "titulo": self.titulo,
+            "autor": self.autor,
+            "disponible": self._disponible
         }

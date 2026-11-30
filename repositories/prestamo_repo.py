@@ -28,13 +28,13 @@ class PrestamoRepository:
         cursor = conexion.cursor()
 
         cursor.execute("""
-            INSERT INTO prestamos(id, id_libro, nombre_persona, fecha_prestamo)
+            INSERT INTO prestamos(id_libro, nombre_persona, fecha_prestamo)
             VALUES (?, ?, ? ,?)""",
-            (prestamo.id, prestamo.libro_id, prestamo.nombre_persona, prestamo.fecha_prestamo,)
+            (prestamo.id_libro, prestamo.nombre_persona, prestamo.fecha_prestamo,)
         )
 
         conexion.commit()
-        nuevo_id = cursor.lastrowid()
+        nuevo_id = cursor.lastrowid
         conexion.close()
         return nuevo_id
 
