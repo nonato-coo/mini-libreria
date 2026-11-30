@@ -9,9 +9,11 @@ from domain.entidad import Entidad
 class Prestamo(Entidad):
     """Clase que representa un prestamo del sistema."""
 
-    def __init__(self, id_prestamo: int, nombre_persona: str, fecha_prestamo: str) -> None:
+    def __init__(self, id_prestamo: int, id_libro: int,
+                 nombre_persona: str, fecha_prestamo: str) -> None:
         """Constructor que inicializa el prestamo, llamando al constructor de Entidad"""
         super().__init__(id_prestamo)
+        self.id_libro = id_libro
         self.nombre_persona = nombre_persona
         self.fecha_prestamo = fecha_prestamo
 
