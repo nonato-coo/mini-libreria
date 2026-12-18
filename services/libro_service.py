@@ -22,17 +22,17 @@ class LibroService:
         libro = self.libro_repository.listar_uno(id_libro)
         return libro
 
-    def crear(self, data) -> dict:
+    def registrar(self, data) -> dict:
         """..."""
         libro = Libro(data.titulo, data.autor, data.disponible)
         libro.id = self.libro_repository.registrar(libro)
         return self._to_dict(libro)
 
-    def leer(self, id_libro: int) -> dict:
+    def listar_uno(self, id_libro: int) -> dict:
         """..."""
         return self._to_dict(self._obtener_id(id_libro))
 
-    def leer_todos(self) -> list[dict]:
+    def listar_todos(self) -> list[dict]:
         """..."""
         return [self._to_dict(l) for l in self.libro_repository.listar_todos()]
 
