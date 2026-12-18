@@ -43,4 +43,5 @@ class LibroService:
 
     def eliminar(self, id_libro: int) -> None:
         """..."""
+        self.libro_repository.eliminar(id_libro)
         return None
