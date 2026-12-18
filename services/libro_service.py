@@ -45,7 +45,7 @@ class LibroService:
         """Devuelve una lista con todos los libros registrados."""
         return [self._to_dict(l) for l in self.libro_repository.listar_todos()]
 
-def eliminar(self, id_libro: int) -> None:
-    """Elimina un libro existente."""
-    self._obtener_id(id_libro)
-    self.libro_repository.eliminar(id_libro)
+    def eliminar(self, id_libro: int) -> None:
+        """Elimina un libro existente."""
+        self._obtener_id(id_libro)
+        self.libro_repository.eliminar(id_libro)
