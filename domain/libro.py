@@ -23,7 +23,7 @@ class Libro(Entidad):
         """Propiedad que retorna la disponibilidad del libro."""
         return self._disponible
 
-    def cambiar_disponible(self, nueva_disponibilidad: int) -> int:
+    def cambiar_disponible(self, nueva_disponibilidad: int) -> None:
         """Verifica si el nuevo estado es valido, y lo cambia"""
         if nueva_disponibilidad in DISPONIBILIDADES:
             self._disponible = nueva_disponibilidad

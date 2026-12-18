@@ -1,4 +1,4 @@
-"Crea las tablas 'libro' y 'prestamo' en SQLite."
+"""Crea las tablas 'libro' y 'prestamo' en SQLite."""
 
 import sqlite3
 
@@ -8,7 +8,7 @@ def obtener_conexion():
     """Retorna la conexión a la base de datos."""
 
     conexion = sqlite3.connect(DB_NOMBRE)
-    conexion.execute("PRAGMA foreign_keys = ON")
+    conexion.execute("PRAGMA foreign_keys = OFF ")
     conexion.row_factory = sqlite3.Row
     return conexion
 
