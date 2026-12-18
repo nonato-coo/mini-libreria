@@ -12,10 +12,10 @@ from core.database import obtener_conexion
 from domain.libro import Libro
 
 class LibroRepository():
-    """Gestiona la conexión con la tabla 'libros' de la base de datos"""
+    """Gestiona la conexión con la tabla 'libros' de la base de datos."""
 
     def _mapear(self, row) -> Libro:
-        """Convierte la fila de la base de datos en un objeto Libro"""
+        """Convierte la fila de la base de datos en un objeto Libro."""
         return Libro(
             id_libro = row["id"],
             titulo = row["titulo"],

@@ -23,15 +23,10 @@ class Libro(Entidad):
         """Propiedad que retorna la disponibilidad del libro."""
         return self._disponible
 
-    @disponible.setter
-    def _disponible(self, nueva_disponibilidad: int) -> None:
-        """Setter que cambia la disponibilidad del libro"""
-        self._disponible = nueva_disponibilidad
-
     def cambiar_disponible(self, nueva_disponibilidad: int) -> int:
         """Verifica si el nuevo estado es valido, y lo cambia"""
         if nueva_disponibilidad in DISPONIBILIDADES:
-            self._disponible(nueva_disponibilidad)
+            self._disponible = nueva_disponibilidad
         else:
             raise ValueError(f"Estado no valido: {nueva_disponibilidad}.")
 
