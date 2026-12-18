@@ -29,7 +29,7 @@ class PrestamoRepository:
 
         cursor.execute("""
             INSERT INTO prestamos(id_libro, nombre_persona, fecha_prestamo)
-            VALUES (?, ?, ? ,?)""",
+            VALUES (?, ?, ?)""",
             (prestamo.id_libro, prestamo.nombre_persona, prestamo.fecha_prestamo,)
         )
 

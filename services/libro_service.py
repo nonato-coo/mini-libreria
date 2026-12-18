@@ -5,6 +5,7 @@ Metodos:
 
 from domain.libro import Libro
 from repositories.libro_repo import LibroRepository
+from core.excepciones import NotFoundError
 
 class LibroService:
     """Gestiona"""
@@ -20,6 +21,10 @@ class LibroService:
     def _obtener_id(self, id_libro: int) -> Libro:
         """..."""
         libro = self.libro_repository.listar_uno(id_libro)
+
+        if not libro:
+            raise NotFoundError("Libro no encontrado")
+
         return libro
 
     def registrar(self, data) -> dict:
@@ -36,6 +41,6 @@ class LibroService:
         """..."""
         return [self._to_dict(l) for l in self.libro_repository.listar_todos()]
 
-    def eliminar(self, id_libro: int) -> dict:
+    def eliminar(self, id_libro: int) -> None:
         """..."""
-        return self._to_dict(self.libro_repository.eliminar(id_libro))
+        return None

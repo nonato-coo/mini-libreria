@@ -2,6 +2,7 @@
 
 from fastapi import FastAPI
 from core.database import inicializar_base_de_datos
+from routers import libro_router
 
 inicializar_base_de_datos()
 
@@ -14,3 +15,5 @@ def leer_raiz():
     """
 
     return {"mensaje": "Backendd de Mini Librería funcionando con exito."}
+
+app.include_router(libro_router.router)
