@@ -27,4 +27,3 @@ async def manejar_no_encontrado(request: Request, exc: NotFoundError):
     )
 
 app.include_router(libro_router.router)
-0
