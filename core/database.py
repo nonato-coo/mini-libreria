@@ -34,7 +34,6 @@ def inicializar_base_de_datos():
             nombre_persona TEXT NOT NULL,
             fecha_prestamo TEXT NOT NULL,
             FOREIGN KEY (id_libro) REFERENCES libros(id)
-
         )
     """)
 
