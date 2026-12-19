@@ -27,9 +27,11 @@ class PrestamoRepository:
         conexion = obtener_conexion()
         cursor = conexion.cursor()
 
-        cursor.execute("""
+        cursor.execute(
+            """
             INSERT INTO prestamos(id_libro, nombre_persona, fecha_prestamo)
-            VALUES (?, ?, ?)""",
+            VALUES (?, ?, ?)
+            """,
             (prestamo.id_libro, prestamo.nombre_persona, prestamo.fecha_prestamo,)
         )
 
@@ -38,13 +40,29 @@ class PrestamoRepository:
         conexion.close()
         return nuevo_id
 
+    def listar_uno(self, id_prestamo: int) -> list[Prestamo]:
+        """Lista un prestamo de la base de datos."""
+        conexion = obtener_conexion()
+
+        fila = conexion.execute(
+            """
+            SELECT * FROM prestamos WHERE id_prestamo = ?
+            """,
+            (id_prestamo,)
+        ).fetchone()
+
+        conexion.close()
+        return self._mapear(fila) if fila else None
+
     def listar_todos(self) -> list[Prestamo]:
         """Lista todos los prestamos de la base de datos."""
         conexion = obtener_conexion()
 
-        filas = conexion.execute("""
+        filas = conexion.execute(
+            """
             SELECT * FROM prestamos
-        """).fetchall()
+            """
+        ).fetchall()
 
         conexion.close()
         return [self._mapear(f) for f in filas]

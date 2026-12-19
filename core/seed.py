@@ -21,7 +21,7 @@ def ejecutar_seed() -> None:
             INSERT OR IGNORE INTO libros (titulo, autor, disponible)
             VALUES (?, ?, ?)
             """,
-            libros
+            libros,
         )
         conexion.commit()
         print("Datos ingresados con exito!")

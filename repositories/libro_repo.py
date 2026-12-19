@@ -43,7 +43,9 @@ class LibroRepository():
         conexion = obtener_conexion()
 
         fila = conexion.execute(
-            """SELECT * FROM libros WHERE id = ?""",
+            """
+            SELECT * FROM libros WHERE id = ?
+            """,
             (id_libro,)
         ).fetchone()
 
@@ -55,7 +57,9 @@ class LibroRepository():
         conexion = obtener_conexion()
 
         filas = conexion.execute(
-            """SELECT * FROM libros"""
+            """
+            SELECT * FROM libros
+            """
         ).fetchall()
 
         conexion.close()

@@ -9,8 +9,8 @@ from domain.entidad import Entidad
 class Prestamo(Entidad):
     """Clase que representa un prestamo del sistema."""
 
-    def __init__(self, id_prestamo: int, id_libro: int,
-                 nombre_persona: str, fecha_prestamo: str) -> None:
+    def __init__(self, id_libro: int, nombre_persona: str,
+                 fecha_prestamo: str, id_prestamo: int = None) -> None:
         """Constructor que inicializa el prestamo, llamando al constructor de Entidad"""
         super().__init__(id_prestamo)
         self.id_libro = id_libro
@@ -20,6 +20,7 @@ class Prestamo(Entidad):
     def to_dict(self):
         return {
             "id": self._id,
+            "id_libro": self.id_libro,
             "nombre_persona": self.nombre_persona,
             "fecha_prestamo": self.fecha_prestamo
         }

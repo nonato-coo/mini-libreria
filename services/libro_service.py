@@ -1,9 +1,9 @@
 """Define la clase 'LibroService'
 
 Metodos: 
-    _to_dict(self, libro: Libro) -> dict | _obtener_id(self, id_libro: int) -> Libr
+    _obtener_id(self, id_libro: int) -> Libro
     registrar(self, data) -> dict | listar_uno(self, id_libro: int) -> dict
-    listar_todos(self) -> list[dict] | eliminar(self, id_libro: int) -> None
+    listar_todos(self) -> list[dict] | eliminar(self, id_libro: int) -> str
 """
 
 from domain.libro import Libro
@@ -15,11 +15,11 @@ class LibroService:
 
     def __init__(self):
         """Inicializa el servicio y el repositorio de libros."""
-        self.libro_repository = LibroRepository()
+        self._repo = LibroRepository()
 
     def _obtener_id(self, id_libro: int) -> Libro:
         """Busca un libro por su ID. Lanza NotFoundError si no existe."""
-        libro = self.libro_repository.listar_uno(id_libro)
+        libro = self._repo.listar_uno(id_libro)
         if not libro:
             raise NotFoundError("Libro no encontrado")
         return libro
@@ -27,7 +27,7 @@ class LibroService:
     def registrar(self, data) -> dict:
         """Registra un nuevo libro y devuelve sus datos."""
         libro = Libro(data.titulo, data.autor, data.disponible)
-        libro.id = self.libro_repository.registrar(libro)
+        libro.id = self._repo.registrar(libro)
         return Libro.to_dict(libro)
 
     def listar_uno(self, id_libro: int) -> dict:
@@ -36,10 +36,10 @@ class LibroService:
 
     def listar_todos(self) -> list[dict]:
         """Devuelve una lista con todos los libros registrados."""
-        return [Libro.to_dict(libro) for libro in self.libro_repository.listar_todos()]
+        return [Libro.to_dict(libro) for libro in self._repo.listar_todos()]
 
     def eliminar(self, id_libro: int) -> str:
         """Elimina un libro existente."""
         self._obtener_id(id_libro)
-        self.libro_repository.eliminar(id_libro)
+        self._repo.eliminar(id_libro)
         return "Libro eliminado con exito."
