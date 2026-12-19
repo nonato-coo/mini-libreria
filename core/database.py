@@ -21,7 +21,7 @@ def inicializar_base_de_datos():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS libros (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            titulo TEXT NOT NULL,
+            titulo TEXT UNIQUE NOT NULL,
             autor TEXT NOT NULL,
             disponible INTEGER NOT NULL DEFAULT 1
         )
