@@ -1,6 +1,6 @@
 """Inserta datos de prueba en la base de datos"""
 
-from core.database import obtener_conexion
+from database import obtener_conexion
 
 def ejecutar_seed() -> None:
     """Ingresa 2 libros"""
